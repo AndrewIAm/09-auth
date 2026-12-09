@@ -32,14 +32,6 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
   return createPortal(
     <div className={css.backdrop} onClick={onClose} role="dialog" aria-modal="true">
       <div className={css.modal} onClick={e => e.stopPropagation()}>
-        <button
-          type="button"
-          className={css.closeButton}
-          aria-label="Close modal"
-          onClick={onClose}
-        >
-          Close
-        </button>
         {children}
       </div>
     </div>,

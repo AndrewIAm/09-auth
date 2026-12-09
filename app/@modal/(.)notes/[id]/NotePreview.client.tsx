@@ -32,6 +32,9 @@ const NotePreviewClient = ({ id }: Props) => {
 
   return (
     <Modal isOpen={true} onClose={() => router.back()}>
+      <button type="button" onClick={() => router.back()}>
+        Close
+      </button>
       <h2>{note.title}</h2>
       <p>{note.tag}</p>
       <p>{note.content}</p>
