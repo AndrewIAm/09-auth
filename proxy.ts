@@ -36,9 +36,9 @@ export async function proxy(request: NextRequest) {
   }
 
   for (const cookieString of refreshedCookies) {
-    const cookie = parseSetCookie(cookieString);
-    if (cookie.value !== undefined) {
-      response.cookies.set(cookie.name, cookie.value, cookie);
+    const { name, value, ...options } = parseSetCookie(cookieString);
+    if (value !== undefined) {
+      response.cookies.set(name, value, options);
     }
   }
 
