@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { parseSetCookie } from 'cookie';
 import { checkSession } from '@/lib/api/serverApi';
 
@@ -11,13 +12,14 @@ function matchesRoute(pathname: string, routes: string[]) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const accessToken = request.cookies.get('accessToken')?.value;
-  const refreshToken = request.cookies.get('refreshToken')?.value;
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get('accessToken')?.value;
+  const refreshToken = cookieStore.get('refreshToken')?.value;
   let isAuthenticated = Boolean(accessToken);
   let refreshedCookies: string[] = [];
 
   if (!accessToken && refreshToken) {
-    const sessionResponse = await checkSession(request.headers.get('cookie') ?? '');
+    const sessionResponse = await checkSession(cookieStore.toString());
     isAuthenticated = sessionResponse.data.success;
     const setCookie = sessionResponse.headers['set-cookie'];
     refreshedCookies = Array.isArray(setCookie) ? setCookie : setCookie ? [setCookie] : [];
